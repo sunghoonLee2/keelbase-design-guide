@@ -1,0 +1,6 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+/* App-level global base element styling (split out of theme.css so theme.css is
+   reusable as tokens-only). Must load after tailwind.css + theme.css (uses @apply). */
+@import './theme-base.css';

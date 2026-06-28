@@ -1,0 +1,252 @@
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Viewer Design System Tokens ──────────────────────────────────────────
+   Primitive → Semantic → Scales  (theme-1.css 계승, React 앱용 확장)
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Neutral ramp */
+  --gray-0:   #ffffff; --gray-25:  #fbfcfd; --gray-50:  #f6f8fa;
+  --gray-100: #eef1f4; --gray-150: #e3e8ee; --gray-200: #d6dde5;
+  --gray-300: #b8c2cd; --gray-400: #94a1b0; --gray-500: #6b7888;
+  --gray-600: #515d6b; --gray-700: #3c4651; --gray-800: #28303a;
+  --gray-900: #161b22; --gray-950: #0d1117;
+
+  /* Brand teal-cyan */
+  --brand-50:  #e6f7fb; --brand-100: #c4ecf3; --brand-200: #95dde9;
+  --brand-300: #5fc8da; --brand-400: #2bacc4; --brand-500: #0891b2;
+  --brand-600: #0a7591; --brand-700: #0d5d75; --brand-800: #114a5e;
+
+  /* Status */
+  --green-500:#16a34a; --green-100:#dcfce7;
+  --amber-500:#d97706; --amber-100:#fef3c7;
+  --red-500:  #dc2626; --red-100:  #fee2e2;
+  --blue-500: #2563eb; --blue-100: #dbeafe;
+
+  /* Data-viz categorical */
+  --viz-1:#16a34a; --viz-2:#2563eb; --viz-3:#d97706; --viz-4:#dc2626;
+  --viz-5:#7c3aed; --viz-6:#0891b2; --viz-7:#db2777; --viz-8:#65a30d;
+
+  /* Fonts */
+  --font-ui:   "Pretendard", "Pretendard Variable", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  /* Type scale */
+  --text-xs: 11px; --text-sm: 12px; --text-md: 13px; --text-lg: 15px;
+  --text-xl: 18px; --text-2xl: 24px; --text-3xl: 30px;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --lh-tight: 1.2; --lh-snug: 1.35; --lh-normal: 1.5;
+
+  /* Spacing (4/8px grid) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+
+  /* Radius */
+  --radius-xs: 3px; --radius-sm: 5px; --radius-md: 8px;
+  --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
+
+  /* Motion */
+  --dur-instant: 80ms; --dur-fast: 140ms; --dur-normal: 200ms; --dur-slow: 320ms;
+  --ease-out:    cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Density */
+  --row-h: 28px; --control-h: 30px; --tab-h: 36px; --pad-panel: 16px;
+
+  /* Z-index */
+  --z-panel: 100; --z-toolbar: 160; --z-overlay: 200;
+}
+
+/* Semantic tokens — light (default) */
+:root, [data-theme="light"] {
+  --surface-base:    var(--gray-50);
+  --surface-1:       var(--gray-0);
+  --surface-2:       var(--gray-100);
+  --surface-sunken:  var(--gray-150);
+  --surface-overlay: rgba(255,255,255,0.86);
+  --on-surface:        var(--gray-900);
+  --on-surface-muted:  var(--gray-500);
+  --on-surface-dim:    var(--gray-400);
+  --on-accent:         var(--gray-0);
+  --interactive:        var(--brand-500);
+  --interactive-hover:  var(--brand-600);
+  --interactive-active: var(--brand-700);
+  --interactive-subtle: var(--brand-50);
+  --focus-ring:         rgba(8,145,178,0.40);
+  --border-base:        var(--gray-200);
+  --border-strong:      var(--gray-300);
+  --border-accent:      rgba(8,145,178,0.45);
+  --status-ok:          var(--green-500); --status-ok-bg:     var(--green-100);
+  --status-warn:        var(--amber-500); --status-warn-bg:   var(--amber-100);
+  --status-danger:      var(--red-500);   --status-danger-bg: var(--red-100);
+  --status-info:        var(--blue-500);  --status-info-bg:   var(--blue-100);
+  --viz-lod0: var(--viz-1); --viz-lod1: var(--viz-2);
+  --viz-lod2: var(--viz-3); --viz-lod3: var(--viz-4);
+  --shadow-color: 220 40% 12%;
+  --elev-1: 0 1px 2px hsl(var(--shadow-color)/0.10), 0 1px 3px hsl(var(--shadow-color)/0.08);
+  --elev-2: 0 4px 8px -2px hsl(var(--shadow-color)/0.12), 0 2px 4px -2px hsl(var(--shadow-color)/0.08);
+  --elev-3: 0 12px 24px -6px hsl(var(--shadow-color)/0.16), 0 4px 8px -4px hsl(var(--shadow-color)/0.10);
+}
+
+/* Semantic tokens — dark */
+[data-theme="dark"] {
+  --surface-base:    var(--gray-950);
+  --surface-1:       var(--gray-900);
+  --surface-2:       var(--gray-800);
+  --surface-sunken:  #0a0e14;
+  --surface-overlay: rgba(13,17,23,0.86);
+  --on-surface:        #e6e9ed;
+  --on-surface-muted:  var(--gray-400);
+  --on-surface-dim:    var(--gray-500);
+  --on-accent:         #04222b;
+  --interactive:        var(--brand-300);
+  --interactive-hover:  var(--brand-200);
+  --interactive-active: var(--brand-100);
+  --interactive-subtle: rgba(8,145,178,0.16);
+  --focus-ring:         rgba(95,200,218,0.45);
+  --border-base:        rgba(255,255,255,0.10);
+  --border-strong:      rgba(255,255,255,0.18);
+  --border-accent:      rgba(95,200,218,0.45);
+  --status-ok:      #4ade80; --status-ok-bg:     rgba(22,163,74,0.18);
+  --status-warn:    #fbbf24; --status-warn-bg:   rgba(217,119,6,0.18);
+  --status-danger:  #f87171; --status-danger-bg: rgba(220,38,38,0.18);
+  --status-info:    #60a5fa; --status-info-bg:   rgba(37,99,235,0.18);
+  --viz-lod0:#4ade80; --viz-lod1:#60a5fa; --viz-lod2:#fbbf24; --viz-lod3:#f87171;
+  --shadow-color: 220 60% 2%;
+  --elev-1: 0 1px 2px hsl(var(--shadow-color)/0.30), 0 1px 3px hsl(var(--shadow-color)/0.20);
+  --elev-2: 0 4px 8px -2px hsl(var(--shadow-color)/0.40), 0 2px 4px -2px hsl(var(--shadow-color)/0.24);
+  --elev-3: 0 12px 24px -6px hsl(var(--shadow-color)/0.50), 0 4px 8px -4px hsl(var(--shadow-color)/0.30);
+}
+
+[data-density="compact"] {
+  --row-h: 22px; --control-h: 26px; --tab-h: 30px; --pad-panel: 8px;
+}
+
+/* ─── Original Tailwind token contract (preserved) ──────────────────────── */
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #030213;
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ── App-level base element styling MOVED OUT → ./theme-base.css ──────────────
+   The former `@layer base { *, body, html, h1-h4, label, button, input }` block
+   now lives in theme-base.css, so THIS file is reusable as TOKENS ONLY (no global
+   element rules). designGuide's src/styles/index.css imports BOTH (identical app
+   behavior); consumers embedding components into a foreign page (e.g. the viewer's
+   React islands) import only theme.css + a scoped reset, so no global
+   body/button/input/canvas styling leaks onto the host. See theme-base.css.
+   ─────────────────────────────────────────────────────────────────────────── */
